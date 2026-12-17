@@ -4,3 +4,8 @@ replication_drive_half.zip
 **/.DS_Store
 __pycache__/
 *.pyc
+
+# superseded by mechanism_permutation.py at 10,000 permutations with the
+# both-orderings statistic; these would print numbers that contradict the report
+code/analysis/permutation_null.py
+code/analysis/distribution_test.py

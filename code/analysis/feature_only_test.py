@@ -25,6 +25,7 @@ shuffling came from the shape of the feature distribution, not from the
 pharmacology.
 """
 
+import argparse
 import json
 import os
 import sys
@@ -37,9 +38,10 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from mechanism_classes import group_of, GROUPS
 
 SEED = 1234
-U = "/mnt/user-data/uploads/Project"
-NPZ = f"{U}/cyp_out_excl/cyp_probs.npz"
-DATA = "/home/claude/DDI-Bench/DDI_Ben/EmerGNN/DrugBank/data"
+# both paths come from the command line, so the script runs on a machine other than
+# the one it was written on. see --help
+NPZ = ""
+DATA = ""
 
 
 def load_probs(path, shuffle=False, seed=SEED):
@@ -126,5 +128,23 @@ def run(split):
 
 
 if __name__ == "__main__":
+    here = os.path.dirname(os.path.abspath(__file__))
+    parser = argparse.ArgumentParser(
+        description = "feature-only test of the CYP pair feature, no EmerGNN and no GPU")
+    parser.add_argument("--cyp",
+                        default = os.path.normpath(
+                            os.path.join(here, "..", "..", "features", "cyp_probs.npz")),
+                        help = "the injected feature matrix, default is the copy in this package")
+    parser.add_argument("--data", required = True,
+                        help = "path to DDI-Bench/DDI_Ben/EmerGNN/DrugBank/data from a DDI-Ben "
+                               "clone, which holds the split folders this test reads")
+    args = parser.parse_args()
+    if not os.path.isfile(args.cyp):
+        raise SystemExit("feature matrix not found: %s" % args.cyp)
+    if not os.path.isdir(args.data):
+        raise SystemExit("split directory not found: %s\n"
+                         "clone DDI-Ben and point --data at its DrugBank/data folder" % args.data)
+    NPZ = args.cyp
+    DATA = args.data
     for s in ("S2_finger_55", "S1_finger_55"):
         run(s)

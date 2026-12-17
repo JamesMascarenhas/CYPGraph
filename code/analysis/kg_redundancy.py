@@ -16,13 +16,15 @@ carry. Three things to establish:
      concrete version of the "sparse subgraph" claim the project rests on.
 """
 
+import argparse
 import collections
 import json
 import os
 import sys
 import numpy as np
 
-DATA = "/home/claude/DDI-Bench/DDI_Ben/EmerGNN/DrugBank/data"
+# set from the command line so the script runs off the machine it was written on
+DATA = ""
 CYP = {"CYP1A2": 1544, "CYP2C19": 1557, "CYP2C9": 1559,
        "CYP2D6": 1565, "CYP2E1": 1571, "CYP3A4": 1576}
 N_DRUG = 1710
@@ -119,4 +121,13 @@ def main():
 
 
 if __name__ == "__main__":
+    parser = argparse.ArgumentParser(
+        description = "is the CYP information already in EmerGNN's knowledge graph")
+    parser.add_argument("--data", required = True,
+                        help = "path to DDI-Bench/DDI_Ben/EmerGNN/DrugBank/data from a "
+                               "DDI-Ben clone, which holds KG.txt and the split folders")
+    args = parser.parse_args()
+    if not os.path.isdir(args.data):
+        raise SystemExit("split directory not found: %s" % args.data)
+    DATA = args.data
     main()

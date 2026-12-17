@@ -1,0 +1,9 @@
+Checkpoints the reported analyses load. Filenames follow the run naming.
+Everything else is omitted on size and available on request.
+
+s1_cyp_s1234_latest.pt             9.07 MB   readout, +CYP seed 1234
+s1_cyp_s2345_latest.pt             9.07 MB   readout, +CYP seed 2345
+s1_shuf_s1234_saved_model.pt       9.07 MB   readout, shuffled control
+s2_pos_s1234_latest.pt             8.65 MB   readout, positive control
+s1_shuf_s2345_latest.pt            9.07 MB   ablation, matched shuffled control
+s2_B_s1234_latest.pt               8.79 MB   readout, variant B
