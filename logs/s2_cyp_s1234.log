@@ -1,0 +1,24 @@
+pruned ratio of edges in KG: 1
+KG triplets: Train-1690693 Valid-1690693 Test-1690693
+[cyp] cyp_probs.npz: 1710 drugs x 11 columns; pair feature over CYP1A2,CYP2C19,CYP2C9,CYP2D6,CYP3A4 (10 dims)
+2026-11-20 05:16:43 :epoch:2	feat:M lr:0.003000 lamb:0.00010000 n_batch:32 n_dim:32 layer:3	[Valid] f1:0.0516 acc:0.3954 kap:0.1278	[Test] f1:0.0268 acc:0.2755 kap:0.0808
+2026-11-20 05:19:58 :epoch:4	feat:M lr:0.003000 lamb:0.00010000 n_batch:32 n_dim:32 layer:3	[Valid] f1:0.0435 acc:0.4053 kap:0.0894	[Test] f1:0.0277 acc:0.2915 kap:0.0898
+2026-11-20 05:23:15 :epoch:6	feat:M lr:0.003000 lamb:0.00010000 n_batch:32 n_dim:32 layer:3	[Valid] f1:0.0329 acc:0.4250 kap:0.0208	[Test] f1:0.0275 acc:0.2744 kap:0.0606
+2026-11-20 05:26:42 :epoch:8	feat:M lr:0.003000 lamb:0.00010000 n_batch:32 n_dim:32 layer:3	[Valid] f1:0.0402 acc:0.4195 kap:0.0210	[Test] f1:0.0256 acc:0.2444 kap:0.0485
+2026-11-20 05:30:47 :epoch:10	feat:M lr:0.003000 lamb:0.00010000 n_batch:32 n_dim:32 layer:3	[Valid] f1:0.0308 acc:0.4370 kap:0.0315	[Test] f1:0.0518 acc:0.2862 kap:0.0928
+2026-11-20 05:34:14 :epoch:12	feat:M lr:0.003000 lamb:0.00010000 n_batch:32 n_dim:32 layer:3	[Valid] f1:0.0319 acc:0.4031 kap:0.0167	[Test] f1:0.0334 acc:0.2840 kap:0.1010
+2026-11-20 05:37:30 :epoch:14	feat:M lr:0.003000 lamb:0.00010000 n_batch:32 n_dim:32 layer:3	[Valid] f1:0.0310 acc:0.4140 kap:0.0026	[Test] f1:0.0485 acc:0.2765 kap:0.0789
+2026-11-20 05:41:09 :epoch:16	feat:M lr:0.003000 lamb:0.00010000 n_batch:32 n_dim:32 layer:3	[Valid] f1:0.0424 acc:0.4118 kap:0.0392	[Test] f1:0.0514 acc:0.2701 kap:0.0845
+2026-11-20 05:44:54 :epoch:18	feat:M lr:0.003000 lamb:0.00010000 n_batch:32 n_dim:32 layer:3	[Valid] f1:0.0344 acc:0.3834 kap:0.0248	[Test] f1:0.0548 acc:0.2905 kap:0.1225
+2026-11-20 05:48:35 :epoch:20	feat:M lr:0.003000 lamb:0.00010000 n_batch:32 n_dim:32 layer:3	[Valid] f1:0.0369 acc:0.3866 kap:0.0505	[Test] f1:0.0437 acc:0.2680 kap:0.0970
+2026-11-20 05:52:07 :epoch:22	feat:M lr:0.003000 lamb:0.00010000 n_batch:32 n_dim:32 layer:3	[Valid] f1:0.0358 acc:0.3921 kap:0.0494	[Test] f1:0.0407 acc:0.3055 kap:0.1338
+2026-11-20 05:55:46 :epoch:24	feat:M lr:0.003000 lamb:0.00010000 n_batch:32 n_dim:32 layer:3	[Valid] f1:0.0345 acc:0.4326 kap:0.0493	[Test] f1:0.0612 acc:0.2926 kap:0.0991
+2026-11-20 05:59:21 :epoch:26	feat:M lr:0.003000 lamb:0.00010000 n_batch:32 n_dim:32 layer:3	[Valid] f1:0.0351 acc:0.4294 kap:0.0606	[Test] f1:0.0386 acc:0.2969 kap:0.1090
+2026-11-20 06:02:47 :epoch:28	feat:M lr:0.003000 lamb:0.00010000 n_batch:32 n_dim:32 layer:3	[Valid] f1:0.0334 acc:0.4173 kap:0.0524	[Test] f1:0.0692 acc:0.2969 kap:0.1148
+2026-11-20 06:06:27 :epoch:30	feat:M lr:0.003000 lamb:0.00010000 n_batch:32 n_dim:32 layer:3	[Valid] f1:0.0380 acc:0.4085 kap:0.0461	[Test] f1:0.0672 acc:0.3001 kap:0.1206
+2026-11-20 06:09:52 :epoch:32	feat:M lr:0.003000 lamb:0.00010000 n_batch:32 n_dim:32 layer:3	[Valid] f1:0.0368 acc:0.4348 kap:0.0585	[Test] f1:0.0436 acc:0.2926 kap:0.1046
+2026-11-20 06:13:42 :epoch:34	feat:M lr:0.003000 lamb:0.00010000 n_batch:32 n_dim:32 layer:3	[Valid] f1:0.0374 acc:0.4195 kap:0.0561	[Test] f1:0.0384 acc:0.2755 kap:0.0914
+2026-11-20 06:17:19 :epoch:36	feat:M lr:0.003000 lamb:0.00010000 n_batch:32 n_dim:32 layer:3	[Valid] f1:0.0358 acc:0.4228 kap:0.0532	[Test] f1:0.0646 acc:0.2969 kap:0.1113
+2026-11-20 06:20:52 :epoch:38	feat:M lr:0.003000 lamb:0.00010000 n_batch:32 n_dim:32 layer:3	[Valid] f1:0.0355 acc:0.4173 kap:0.0492	[Test] f1:0.0539 acc:0.2926 kap:0.1091
+2026-11-20 06:24:16 :epoch:40	feat:M lr:0.003000 lamb:0.00010000 n_batch:32 n_dim:32 layer:3	[Valid] f1:0.0388 acc:0.4283 kap:0.0560	[Test] f1:0.0609 acc:0.2830 kap:0.1017
+Best results:	2026-11-20 05:16:43 :epoch:2	feat:M lr:0.003000 lamb:0.00010000 n_batch:32 n_dim:32 layer:3	[Valid] f1:0.0516 acc:0.3954 kap:0.1278	[Test] f1:0.0268 acc:0.2755 kap:0.0808

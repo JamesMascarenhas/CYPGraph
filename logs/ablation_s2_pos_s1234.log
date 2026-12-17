@@ -1,0 +1,10 @@
+pruned ratio of edges in KG: 1
+KG triplets: Train-1690693 Valid-1690693 Test-1690693
+[cyp] cyp_probs.npz | mode=pair standardize=False mlp=False | 1710 drugs x 11 cols | enzymes CYP1A2,CYP2C19,CYP2C9,CYP2D6,CYP3A4 | node_dim=0 pair_dim=10
+Traceback (most recent call last):
+  File "/content/DDI-Bench/DDI_Ben/EmerGNN/DrugBank/ablate_cyp.py", line 138, in <module>
+    model.model.load_state_dict(stateDict)
+  File "/content/emergnn-env/lib/python3.10/site-packages/torch/nn/modules/module.py", line 2584, in load_state_dict
+    raise RuntimeError(
+RuntimeError: Error(s) in loading state_dict for EmerGNN:
+	size mismatch for cyp_probs: copying a param with shape torch.Size([34124, 10]) from checkpoint, the shape in current model is torch.Size([34124, 11]).

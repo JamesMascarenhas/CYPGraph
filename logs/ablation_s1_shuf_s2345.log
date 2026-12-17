@@ -1,0 +1,38 @@
+pruned ratio of edges in KG: 1
+KG triplets: Train-1690693 Valid-1690693 Test-1690693
+[cyp] cyp_probs.npz | mode=pair standardize=False mlp=False | 1710 drugs x 11 cols | enzymes CYP1A2,CYP2C19,CYP2C9,CYP2D6,CYP3A4 | node_dim=0 pair_dim=10
+[abl] loaded /content/drive/MyDrive/cisc839-project/models/s1_shuf_s2345_latest.pt
+[abl] checkpoint holds a ROW PERMUTATION of cyp_probs.npz, so this is a shuffled run
+[abl] original pass done over 22532 test pairs
+[abl] permutation 0 done
+[abl] permutation 1 done
+[abl] permutation 2 done
+test-time ablation of the injected CYP block
+checkpoint      /content/drive/MyDrive/cisc839-project/models/s1_shuf_s2345_latest.pt
+provenance      holds a ROW PERMUTATION of cyp_probs.npz, so this is a shuffled run
+dataset         S1_finger_55
+test pairs      22532
+permutations    3, base seed 90001
+dumps           /content/drive/MyDrive/cisc839-project/results/ablation/s1_shuf_s2345_latest
+metrics, original pass as trained
+  macroF1fixed 0.3354  accuracy 0.4969  kappa 0.4282  (69 classes present)
+metrics under permutation
+  ablPerm0   macroF1fixed 0.3359  accuracy 0.4964  kappa 0.4275
+  ablPerm1   macroF1fixed 0.3354  accuracy 0.4968  kappa 0.4279
+  ablPerm2   macroF1fixed 0.3368  accuracy 0.4956  kappa 0.4265
+  mean       macroF1fixed 0.3360  accuracy 0.4962  kappa 0.4273
+  spread     macroF1fixed 0.0014  accuracy 0.0012  kappa 0.0014
+  cost of ablation, original minus permutation mean
+    macroF1fixed -0.0006   accuracy +0.0007   kappa +0.0009
+  read this against the spread above, not against zero
+flips against the original pass, and where they went
+  ablPerm0   moved    511 of 22532 (2.27%)   rightToWrong   124   wrongToRight   112   wrongToWrong   275
+  ablPerm1   moved    496 of 22532 (2.20%)   rightToWrong   124   wrongToRight   120   wrongToWrong   252
+  ablPerm2   moved    526 of 22532 (2.33%)   rightToWrong   147   wrongToRight   116   wrongToWrong   263
+  rightToWrong above wrongToRight is the directional claim, the raw count alone is not
+flips between permutations, sensitivity of the block only
+  ablPerm0 vs ablPerm1 moved    521 of 22532 (2.31%)
+  ablPerm0 vs ablPerm2 moved    525 of 22532 (2.33%)
+  ablPerm1 vs ablPerm2 moved    491 of 22532 (2.18%)
+stratified direction test on these dumps is pair_level.py --ablation /content/drive/MyDrive/cisc839-project/results/ablation/s1_shuf_s2345_latest
+[abl] wrote /content/drive/MyDrive/cisc839-project/results/ablation_s1_shuf_s2345.txt

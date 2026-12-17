@@ -1,0 +1,10 @@
+pruned ratio of edges in KG: 1
+KG triplets: Train-1690693 Valid-1690693 Test-1690693
+2026-11-19 07:52:51 :epoch:2	feat:M lr:0.003000 lamb:0.00010000 n_batch:32 n_dim:32 layer:3	[Valid] f1:0.0376 acc:0.3965 kap:0.1019	[Test] f1:0.0298 acc:0.3076 kap:0.1088
+2026-11-19 07:56:03 :epoch:4	feat:M lr:0.003000 lamb:0.00010000 n_batch:32 n_dim:32 layer:3	[Valid] f1:0.0447 acc:0.4217 kap:0.1097	[Test] f1:0.0295 acc:0.3033 kap:0.1057
+2026-11-19 07:59:21 :epoch:6	feat:M lr:0.003000 lamb:0.00010000 n_batch:32 n_dim:32 layer:3	[Valid] f1:0.0452 acc:0.4217 kap:0.0651	[Test] f1:0.0248 acc:0.2744 kap:0.0732
+2026-11-19 08:02:48 :epoch:8	feat:M lr:0.003000 lamb:0.00010000 n_batch:32 n_dim:32 layer:3	[Valid] f1:0.0347 acc:0.4129 kap:0.0033	[Test] f1:0.0198 acc:0.2272 kap:0.0167
+2026-11-19 08:06:52 :epoch:10	feat:M lr:0.003000 lamb:0.00010000 n_batch:32 n_dim:32 layer:3	[Valid] f1:0.0271 acc:0.4326 kap:0.0108	[Test] f1:0.0189 acc:0.2422 kap:0.0177
+2026-11-19 08:10:18 :epoch:12	feat:M lr:0.003000 lamb:0.00010000 n_batch:32 n_dim:32 layer:3	[Valid] f1:0.0288 acc:0.3823 kap:-0.0104	[Test] f1:0.0327 acc:0.2883 kap:0.0997
+2026-11-19 08:13:35 :epoch:14	feat:M lr:0.003000 lamb:0.00010000 n_batch:32 n_dim:32 layer:3	[Valid] f1:0.0339 acc:0.3735 kap:-0.0066	[Test] f1:0.0292 acc:0.2680 kap:0.0766
+Best results:	2026-11-19 07:59:21 :epoch:6	feat:M lr:0.003000 lamb:0.00010000 n_batch:32 n_dim:32 layer:3	[Valid] f1:0.0452 acc:0.4217 kap:0.0651	[Test] f1:0.0248 acc:0.2744 kap:0.0732

@@ -1,0 +1,27 @@
+reference points on S2 under this protocol
+  fraction 0.00  moving 0.2587  fixed 0.5252
+  fraction 1.00  moving 0.0009  fixed 0.0022
+
+bisecting for a standalone macro-F1 near 0.100
+  fraction 0.5000  moving 0.0456  fixed 0.1091
+  fraction 0.2500  moving 0.1061  fixed 0.2571
+  fraction 0.3750  moving 0.0496  fixed 0.1171
+  fraction 0.3125  moving 0.0786  fixed 0.1810
+  fraction 0.2812  moving 0.0780  fixed 0.1797
+  fraction 0.2656  moving 0.0720  fixed 0.1658
+  fraction 0.2578  moving 0.0742  fixed 0.1753
+  fraction 0.2539  moving 0.0898  fixed 0.2014
+  fraction 0.2520  moving 0.0927  fixed 0.2192
+  chose fraction 0.2500 at moving 0.1061, fixed 0.2571 -> poscontrol_dilute_106.npz
+
+bisecting for a standalone macro-F1 near 0.030
+  fraction 0.5000  moving 0.0456  fixed 0.1091
+  fraction 0.7500  moving 0.0033  fixed 0.0081
+  fraction 0.6250  moving 0.0184  fixed 0.0429
+  fraction 0.5625  moving 0.0177  fixed 0.0423
+  fraction 0.5312  moving 0.0280  fixed 0.0687
+  fraction 0.5156  moving 0.0327  fixed 0.0763
+  fraction 0.5234  moving 0.0251  fixed 0.0594
+  fraction 0.5195  moving 0.0219  fixed 0.0517
+  fraction 0.5176  moving 0.0209  fixed 0.0507
+  chose fraction 0.5312 at moving 0.0280, fixed 0.0687 -> poscontrol_dilute_028.npz

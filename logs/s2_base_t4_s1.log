@@ -1,0 +1,43 @@
+pruned ratio of edges in KG: 1
+KG triplets: Train-1690693 Valid-1690693 Test-1690693
+[addon] epoch 2 opt_lr=0.003000 latest_ckpt=/content/drive/MyDrive/cisc839-project/models/s2_base_t4_s1_latest.pt
+2026-12-12 17:35:27 :epoch:2	feat:M lr:0.003000 lamb:0.00010000 n_batch:32 n_dim:32 layer:3	[Valid] f1:0.0386 acc:0.3899 kap:0.0467	[Test] f1:0.0333 acc:0.2990 kap:0.1057
+[addon] epoch 4 opt_lr=0.003000 latest_ckpt=/content/drive/MyDrive/cisc839-project/models/s2_base_t4_s1_latest.pt
+2026-12-12 17:42:50 :epoch:4	feat:M lr:0.003000 lamb:0.00010000 n_batch:32 n_dim:32 layer:3	[Valid] f1:0.0477 acc:0.4392 kap:0.0880	[Test] f1:0.0522 acc:0.3001 kap:0.1076
+[addon] epoch 6 opt_lr=0.003000 latest_ckpt=/content/drive/MyDrive/cisc839-project/models/s2_base_t4_s1_latest.pt
+2026-12-12 17:50:14 :epoch:6	feat:M lr:0.003000 lamb:0.00010000 n_batch:32 n_dim:32 layer:3	[Valid] f1:0.0351 acc:0.3516 kap:0.0410	[Test] f1:0.0362 acc:0.3205 kap:0.1422
+[addon] epoch 8 opt_lr=0.003000 latest_ckpt=/content/drive/MyDrive/cisc839-project/models/s2_base_t4_s1_latest.pt
+2026-12-12 17:57:47 :epoch:8	feat:M lr:0.003000 lamb:0.00010000 n_batch:32 n_dim:32 layer:3	[Valid] f1:0.0398 acc:0.4206 kap:0.0558	[Test] f1:0.0618 acc:0.2862 kap:0.1030
+[addon] epoch 10 opt_lr=0.003000 latest_ckpt=/content/drive/MyDrive/cisc839-project/models/s2_base_t4_s1_latest.pt
+2026-12-12 18:04:42 :epoch:10	feat:M lr:0.003000 lamb:0.00010000 n_batch:32 n_dim:32 layer:3	[Valid] f1:0.0523 acc:0.4042 kap:0.0816	[Test] f1:0.0585 acc:0.3076 kap:0.1370
+[addon] epoch 12 opt_lr=0.003000 latest_ckpt=/content/drive/MyDrive/cisc839-project/models/s2_base_t4_s1_latest.pt
+2026-12-12 18:11:47 :epoch:12	feat:M lr:0.003000 lamb:0.00010000 n_batch:32 n_dim:32 layer:3	[Valid] f1:0.0459 acc:0.3341 kap:0.0881	[Test] f1:0.0685 acc:0.3044 kap:0.1535
+[addon] epoch 14 opt_lr=0.003000 latest_ckpt=/content/drive/MyDrive/cisc839-project/models/s2_base_t4_s1_latest.pt
+2026-12-12 18:18:39 :epoch:14	feat:M lr:0.003000 lamb:0.00010000 n_batch:32 n_dim:32 layer:3	[Valid] f1:0.0407 acc:0.4228 kap:0.0922	[Test] f1:0.0565 acc:0.3162 kap:0.1371
+[addon] epoch 16 opt_lr=0.003000 latest_ckpt=/content/drive/MyDrive/cisc839-project/models/s2_base_t4_s1_latest.pt
+2026-12-12 18:25:19 :epoch:16	feat:M lr:0.003000 lamb:0.00010000 n_batch:32 n_dim:32 layer:3	[Valid] f1:0.0383 acc:0.4414 kap:0.0839	[Test] f1:0.0694 acc:0.2980 kap:0.1257
+[addon] epoch 18 opt_lr=0.003000 latest_ckpt=/content/drive/MyDrive/cisc839-project/models/s2_base_t4_s1_latest.pt
+2026-12-12 18:31:59 :epoch:18	feat:M lr:0.003000 lamb:0.00010000 n_batch:32 n_dim:32 layer:3	[Valid] f1:0.0481 acc:0.4294 kap:0.1142	[Test] f1:0.0387 acc:0.2797 kap:0.1107
+[addon] epoch 20 opt_lr=0.003000 latest_ckpt=/content/drive/MyDrive/cisc839-project/models/s2_base_t4_s1_latest.pt
+2026-12-12 18:39:00 :epoch:20	feat:M lr:0.003000 lamb:0.00010000 n_batch:32 n_dim:32 layer:3	[Valid] f1:0.0433 acc:0.4107 kap:0.0369	[Test] f1:0.0670 acc:0.2969 kap:0.1268
+[addon] epoch 22 opt_lr=0.003000 latest_ckpt=/content/drive/MyDrive/cisc839-project/models/s2_base_t4_s1_latest.pt
+2026-12-12 18:45:27 :epoch:22	feat:M lr:0.003000 lamb:0.00010000 n_batch:32 n_dim:32 layer:3	[Valid] f1:0.0429 acc:0.4545 kap:0.0775	[Test] f1:0.0603 acc:0.2958 kap:0.1151
+[addon] epoch 24 opt_lr=0.003000 latest_ckpt=/content/drive/MyDrive/cisc839-project/models/s2_base_t4_s1_latest.pt
+2026-12-12 18:53:17 :epoch:24	feat:M lr:0.003000 lamb:0.00010000 n_batch:32 n_dim:32 layer:3	[Valid] f1:0.0453 acc:0.3921 kap:0.0891	[Test] f1:0.0533 acc:0.2733 kap:0.1140
+[addon] epoch 26 opt_lr=0.003000 latest_ckpt=/content/drive/MyDrive/cisc839-project/models/s2_base_t4_s1_latest.pt
+2026-12-12 18:59:58 :epoch:26	feat:M lr:0.003000 lamb:0.00010000 n_batch:32 n_dim:32 layer:3	[Valid] f1:0.0404 acc:0.4513 kap:0.0951	[Test] f1:0.0409 acc:0.3140 kap:0.1351
+[addon] epoch 28 opt_lr=0.003000 latest_ckpt=/content/drive/MyDrive/cisc839-project/models/s2_base_t4_s1_latest.pt
+2026-12-12 19:06:45 :epoch:28	feat:M lr:0.003000 lamb:0.00010000 n_batch:32 n_dim:32 layer:3	[Valid] f1:0.0380 acc:0.3921 kap:0.0248	[Test] f1:0.0663 acc:0.2947 kap:0.1315
+[addon] epoch 30 opt_lr=0.003000 latest_ckpt=/content/drive/MyDrive/cisc839-project/models/s2_base_t4_s1_latest.pt
+2026-12-12 19:13:50 :epoch:30	feat:M lr:0.003000 lamb:0.00010000 n_batch:32 n_dim:32 layer:3	[Valid] f1:0.0383 acc:0.4074 kap:0.0509	[Test] f1:0.0949 acc:0.2872 kap:0.1272
+[addon] epoch 32 opt_lr=0.000300 latest_ckpt=/content/drive/MyDrive/cisc839-project/models/s2_base_t4_s1_latest.pt
+2026-12-12 19:20:40 :epoch:32	feat:M lr:0.003000 lamb:0.00010000 n_batch:32 n_dim:32 layer:3	[Valid] f1:0.0376 acc:0.3790 kap:0.0582	[Test] f1:0.0734 acc:0.2765 kap:0.1303
+[addon] epoch 34 opt_lr=0.000300 latest_ckpt=/content/drive/MyDrive/cisc839-project/models/s2_base_t4_s1_latest.pt
+2026-12-12 19:26:42 :epoch:34	feat:M lr:0.003000 lamb:0.00010000 n_batch:32 n_dim:32 layer:3	[Valid] f1:0.0414 acc:0.4195 kap:0.0914	[Test] f1:0.0760 acc:0.2851 kap:0.1326
+[addon] epoch 36 opt_lr=0.000300 latest_ckpt=/content/drive/MyDrive/cisc839-project/models/s2_base_t4_s1_latest.pt
+2026-12-12 19:33:48 :epoch:36	feat:M lr:0.003000 lamb:0.00010000 n_batch:32 n_dim:32 layer:3	[Valid] f1:0.0454 acc:0.4272 kap:0.1161	[Test] f1:0.0762 acc:0.2980 kap:0.1457
+[addon] epoch 38 opt_lr=0.000300 latest_ckpt=/content/drive/MyDrive/cisc839-project/models/s2_base_t4_s1_latest.pt
+2026-12-12 19:40:28 :epoch:38	feat:M lr:0.003000 lamb:0.00010000 n_batch:32 n_dim:32 layer:3	[Valid] f1:0.0417 acc:0.4272 kap:0.0869	[Test] f1:0.0776 acc:0.2980 kap:0.1389
+[addon] epoch 40 opt_lr=0.000300 latest_ckpt=/content/drive/MyDrive/cisc839-project/models/s2_base_t4_s1_latest.pt
+2026-12-12 19:47:09 :epoch:40	feat:M lr:0.003000 lamb:0.00010000 n_batch:32 n_dim:32 layer:3	[Valid] f1:0.0385 acc:0.4239 kap:0.0722	[Test] f1:0.0761 acc:0.3087 kap:0.1450
+Best results:	2026-12-12 18:04:42 :epoch:10	feat:M lr:0.003000 lamb:0.00010000 n_batch:32 n_dim:32 layer:3	[Valid] f1:0.0523 acc:0.4042 kap:0.0816	[Test] f1:0.0585 acc:0.3076 kap:0.1370

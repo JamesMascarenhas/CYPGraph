@@ -1,0 +1,3 @@
+pruned ratio of edges in KG: 1
+KG triplets: Train-1690693 Valid-1690693 Test-1690693
+[cyp] poscontrol_direct_k5.npz | mode=pair standardize=False mlp=False | 1710 drugs x 10 cols | enzymes GRP0,GRP1,GRP2,GRP3,GRP4 | node_dim=0 pair_dim=10

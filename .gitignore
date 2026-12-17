@@ -1,0 +1,6 @@
+# the staging archive the package was assembled from, superseded by the extracted tree
+replication_drive_half.zip
+.DS_Store
+**/.DS_Store
+__pycache__/
+*.pyc

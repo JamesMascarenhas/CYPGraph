@@ -1,0 +1,12 @@
+enzyme,role,n_total,n_pos,pos_rate,n_excluded,excluded_splits,n_train,n_test,scaffold_roc_auc,scaffold_pr_auc,source
+CYP1A2,inhibitor,12553,5828,0.4643,26,S2,10042,2511,0.9539,0.9548,TDC:CYP1A2_Veith
+CYP1A2,substrate,2236,529,0.2366,44,S2,1789,447,0.8506,0.7424,CYP1A2_testingset.csv + CYP1A2_trainingset.csv
+CYP2C19,inhibitor,12632,5817,0.4605,33,S2,10106,2526,0.8983,0.7998,TDC:CYP2C19_Veith
+CYP2C19,substrate,2197,388,0.1766,40,S2,1758,439,0.8344,0.6284,CYP2C19_testingset.csv + CYP2C19_trainingset.csv
+CYP2C9,inhibitor,12058,4043,0.3353,34,S2,9646,2412,0.8654,0.6399,TDC:CYP2C9_Veith
+CYP2C9,substrate,2445,416,0.1701,55,S2,1956,489,0.7826,0.4658,CYP2C9_testingset.csv + CYP2C9_trainingset.csv
+CYP2D6,inhibitor,13097,2509,0.1916,33,S2,10478,2619,0.8841,0.6682,TDC:CYP2D6_Veith
+CYP2D6,substrate,2493,571,0.229,50,S2,1994,499,0.9016,0.814,CYP2D6_testingset.csv + CYP2D6_trainingset.csv
+CYP2E1,substrate,2134,290,0.1359,41,S2,1707,427,0.7894,0.4281,CYP2E1_testingset.csv + CYP2E1_trainingset.csv
+CYP3A4,inhibitor,12294,5107,0.4154,34,S2,9835,2459,0.9313,0.874,TDC:CYP3A4_Veith
+CYP3A4,substrate,2844,1308,0.4599,60,S2,2275,569,0.8672,0.8921,CYP3A4_testingset.csv + CYP3A4_trainingset.csv

@@ -1,0 +1,29 @@
+pruned ratio of edges in KG: 1
+KG triplets: Train-1690693 Valid-1690693 Test-1690693
+2026-11-19 19:49:55 :epoch:2	feat:M lr:0.003000 lamb:0.00000001 n_batch:32 n_dim:64 layer:3	[Valid] f1:0.2120 acc:0.5847 kap:0.4730	[Test] f1:0.2775 acc:0.5118 kap:0.4261 model saved
+2026-11-19 19:49:55 :epoch:2	feat:M lr:0.003000 lamb:0.00000001 n_batch:32 n_dim:64 layer:3	[Valid] f1:0.2120 acc:0.5847 kap:0.4730	[Test] f1:0.2775 acc:0.5118 kap:0.4261
+2026-11-19 21:00:36 :epoch:4	feat:M lr:0.003000 lamb:0.00000001 n_batch:32 n_dim:64 layer:3	[Valid] f1:0.2253 acc:0.5584 kap:0.4548	[Test] f1:0.2683 acc:0.5099 kap:0.4273 model saved
+2026-11-19 21:00:36 :epoch:4	feat:M lr:0.003000 lamb:0.00000001 n_batch:32 n_dim:64 layer:3	[Valid] f1:0.2253 acc:0.5584 kap:0.4548	[Test] f1:0.2683 acc:0.5099 kap:0.4273
+2026-11-19 22:11:59 :epoch:6	feat:M lr:0.003000 lamb:0.00000001 n_batch:32 n_dim:64 layer:3	[Valid] f1:0.2261 acc:0.6069 kap:0.5045	[Test] f1:0.2840 acc:0.5236 kap:0.4386 model saved
+2026-11-19 22:11:59 :epoch:6	feat:M lr:0.003000 lamb:0.00000001 n_batch:32 n_dim:64 layer:3	[Valid] f1:0.2261 acc:0.6069 kap:0.5045	[Test] f1:0.2840 acc:0.5236 kap:0.4386
+2026-11-19 23:24:31 :epoch:8	feat:M lr:0.003000 lamb:0.00000001 n_batch:32 n_dim:64 layer:3	[Valid] f1:0.2310 acc:0.5743 kap:0.4724	[Test] f1:0.2551 acc:0.4969 kap:0.4212 model saved
+2026-11-19 23:24:31 :epoch:8	feat:M lr:0.003000 lamb:0.00000001 n_batch:32 n_dim:64 layer:3	[Valid] f1:0.2310 acc:0.5743 kap:0.4724	[Test] f1:0.2551 acc:0.4969 kap:0.4212
+2026-11-20 00:43:33 :epoch:10	feat:M lr:0.003000 lamb:0.00000001 n_batch:32 n_dim:64 layer:3	[Valid] f1:0.2334 acc:0.5994 kap:0.4954	[Test] f1:0.2616 acc:0.5060 kap:0.4269 model saved
+2026-11-20 00:43:33 :epoch:10	feat:M lr:0.003000 lamb:0.00000001 n_batch:32 n_dim:64 layer:3	[Valid] f1:0.2334 acc:0.5994 kap:0.4954	[Test] f1:0.2616 acc:0.5060 kap:0.4269
+2026-11-20 01:56:37 :epoch:12	feat:M lr:0.003000 lamb:0.00000001 n_batch:32 n_dim:64 layer:3	[Valid] f1:0.2726 acc:0.5549 kap:0.4497	[Test] f1:0.2757 acc:0.4757 kap:0.3993 model saved
+2026-11-20 01:56:37 :epoch:12	feat:M lr:0.003000 lamb:0.00000001 n_batch:32 n_dim:64 layer:3	[Valid] f1:0.2726 acc:0.5549 kap:0.4497	[Test] f1:0.2757 acc:0.4757 kap:0.3993
+2026-11-20 03:07:34 :epoch:14	feat:M lr:0.003000 lamb:0.00000001 n_batch:32 n_dim:64 layer:3	[Valid] f1:0.2675 acc:0.6168 kap:0.5082	[Test] f1:0.3051 acc:0.5191 kap:0.4362
+2026-11-20 04:22:50 :epoch:16	feat:M lr:0.003000 lamb:0.00000001 n_batch:32 n_dim:64 layer:3	[Valid] f1:0.2563 acc:0.5988 kap:0.4977	[Test] f1:0.3215 acc:0.4941 kap:0.4148
+2026-11-20 05:39:12 :epoch:18	feat:M lr:0.003000 lamb:0.00000001 n_batch:32 n_dim:64 layer:3	[Valid] f1:0.2519 acc:0.5799 kap:0.4808	[Test] f1:0.3324 acc:0.5187 kap:0.4407
+2026-11-20 06:55:37 :epoch:20	feat:M lr:0.003000 lamb:0.00000001 n_batch:32 n_dim:64 layer:3	[Valid] f1:0.2575 acc:0.5890 kap:0.4794	[Test] f1:0.3163 acc:0.4689 kap:0.3836
+2026-11-20 08:10:45 :epoch:22	feat:M lr:0.003000 lamb:0.00000001 n_batch:32 n_dim:64 layer:3	[Valid] f1:0.2168 acc:0.5289 kap:0.4271	[Test] f1:0.2728 acc:0.4701 kap:0.3989
+2026-11-20 09:26:18 :epoch:24	feat:M lr:0.003000 lamb:0.00000001 n_batch:32 n_dim:64 layer:3	[Valid] f1:0.2741 acc:0.6346 kap:0.5367	[Test] f1:0.2560 acc:0.5058 kap:0.4240 model saved
+2026-11-20 09:26:18 :epoch:24	feat:M lr:0.003000 lamb:0.00000001 n_batch:32 n_dim:64 layer:3	[Valid] f1:0.2741 acc:0.6346 kap:0.5367	[Test] f1:0.2560 acc:0.5058 kap:0.4240
+2026-11-20 10:40:28 :epoch:26	feat:M lr:0.003000 lamb:0.00000001 n_batch:32 n_dim:64 layer:3	[Valid] f1:0.2367 acc:0.5992 kap:0.4875	[Test] f1:0.2816 acc:0.5151 kap:0.4311
+2026-11-20 11:52:47 :epoch:28	feat:M lr:0.003000 lamb:0.00000001 n_batch:32 n_dim:64 layer:3	[Valid] f1:0.2642 acc:0.5937 kap:0.4990	[Test] f1:0.3155 acc:0.4988 kap:0.4206
+2026-11-20 13:08:21 :epoch:30	feat:M lr:0.003000 lamb:0.00000001 n_batch:32 n_dim:64 layer:3	[Valid] f1:0.2827 acc:0.6171 kap:0.5134	[Test] f1:0.3249 acc:0.4900 kap:0.4075 model saved
+2026-11-20 13:08:21 :epoch:30	feat:M lr:0.003000 lamb:0.00000001 n_batch:32 n_dim:64 layer:3	[Valid] f1:0.2827 acc:0.6171 kap:0.5134	[Test] f1:0.3249 acc:0.4900 kap:0.4075
+2026-11-20 14:21:59 :epoch:32	feat:M lr:0.003000 lamb:0.00000001 n_batch:32 n_dim:64 layer:3	[Valid] f1:0.2648 acc:0.6170 kap:0.4954	[Test] f1:0.2835 acc:0.5077 kap:0.4154
+2026-11-20 15:38:39 :epoch:34	feat:M lr:0.003000 lamb:0.00000001 n_batch:32 n_dim:64 layer:3	[Valid] f1:0.2682 acc:0.5500 kap:0.4544	[Test] f1:0.2655 acc:0.4567 kap:0.3868
+2026-11-20 16:54:06 :epoch:36	feat:M lr:0.003000 lamb:0.00000001 n_batch:32 n_dim:64 layer:3	[Valid] f1:0.2544 acc:0.5872 kap:0.4627	[Test] f1:0.2942 acc:0.4827 kap:0.3903
+2026-11-20 18:08:05 :epoch:38	feat:M lr:0.003000 lamb:0.00000001 n_batch:32 n_dim:64 layer:3	[Valid] f1:0.2388 acc:0.5964 kap:0.4783	[Test] f1:0.2567 acc:0.4896 kap:0.3971

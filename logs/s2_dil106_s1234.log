@@ -1,0 +1,44 @@
+pruned ratio of edges in KG: 1
+KG triplets: Train-1690693 Valid-1690693 Test-1690693
+[cyp] poscontrol_dilute_106.npz | mode=pair standardize=False mlp=False | 1710 drugs x 10 cols | enzymes GRP0,GRP1,GRP2,GRP3,GRP4 | node_dim=0 pair_dim=10
+[addon] epoch 2 opt_lr=0.003000 latest_ckpt=/content/drive/MyDrive/cisc839-project/models/s2_dil106_s1234_latest.pt
+2026-12-15 15:51:28 :epoch:2	feat:M lr:0.003000 lamb:0.00010000 n_batch:32 n_dim:32 layer:3	[Valid] f1:0.0445 acc:0.4184 kap:0.1273	[Test] f1:0.0275 acc:0.2905 kap:0.0923
+[addon] epoch 4 opt_lr=0.003000 latest_ckpt=/content/drive/MyDrive/cisc839-project/models/s2_dil106_s1234_latest.pt
+2026-12-15 15:58:09 :epoch:4	feat:M lr:0.003000 lamb:0.00010000 n_batch:32 n_dim:32 layer:3	[Valid] f1:0.0429 acc:0.4370 kap:0.1057	[Test] f1:0.0269 acc:0.3108 kap:0.1100
+[addon] epoch 6 opt_lr=0.003000 latest_ckpt=/content/drive/MyDrive/cisc839-project/models/s2_dil106_s1234_latest.pt
+2026-12-15 16:05:03 :epoch:6	feat:M lr:0.003000 lamb:0.00010000 n_batch:32 n_dim:32 layer:3	[Valid] f1:0.0380 acc:0.4228 kap:0.0539	[Test] f1:0.0323 acc:0.2883 kap:0.0856
+[addon] epoch 8 opt_lr=0.003000 latest_ckpt=/content/drive/MyDrive/cisc839-project/models/s2_dil106_s1234_latest.pt
+2026-12-15 16:12:21 :epoch:8	feat:M lr:0.003000 lamb:0.00010000 n_batch:32 n_dim:32 layer:3	[Valid] f1:0.0441 acc:0.4250 kap:0.0429	[Test] f1:0.0275 acc:0.2487 kap:0.0516
+[addon] epoch 10 opt_lr=0.003000 latest_ckpt=/content/drive/MyDrive/cisc839-project/models/s2_dil106_s1234_latest.pt
+2026-12-15 16:21:06 :epoch:10	feat:M lr:0.003000 lamb:0.00010000 n_batch:32 n_dim:32 layer:3	[Valid] f1:0.0414 acc:0.4622 kap:0.0699	[Test] f1:0.0532 acc:0.2862 kap:0.0838
+[addon] epoch 12 opt_lr=0.003000 latest_ckpt=/content/drive/MyDrive/cisc839-project/models/s2_dil106_s1234_latest.pt
+2026-12-15 16:28:23 :epoch:12	feat:M lr:0.003000 lamb:0.00010000 n_batch:32 n_dim:32 layer:3	[Valid] f1:0.0422 acc:0.4403 kap:0.0709	[Test] f1:0.0566 acc:0.3173 kap:0.1329
+[addon] epoch 14 opt_lr=0.003000 latest_ckpt=/content/drive/MyDrive/cisc839-project/models/s2_dil106_s1234_latest.pt
+2026-12-15 16:35:27 :epoch:14	feat:M lr:0.003000 lamb:0.00010000 n_batch:32 n_dim:32 layer:3	[Valid] f1:0.0301 acc:0.4392 kap:0.0313	[Test] f1:0.0621 acc:0.2819 kap:0.0802
+[addon] epoch 16 opt_lr=0.003000 latest_ckpt=/content/drive/MyDrive/cisc839-project/models/s2_dil106_s1234_latest.pt
+2026-12-15 16:43:22 :epoch:16	feat:M lr:0.003000 lamb:0.00010000 n_batch:32 n_dim:32 layer:3	[Valid] f1:0.0360 acc:0.4283 kap:0.0577	[Test] f1:0.0502 acc:0.2926 kap:0.1002
+[addon] epoch 18 opt_lr=0.003000 latest_ckpt=/content/drive/MyDrive/cisc839-project/models/s2_dil106_s1234_latest.pt
+2026-12-15 16:51:18 :epoch:18	feat:M lr:0.003000 lamb:0.00010000 n_batch:32 n_dim:32 layer:3	[Valid] f1:0.0396 acc:0.4304 kap:0.0522	[Test] f1:0.0564 acc:0.3055 kap:0.1199
+[addon] epoch 20 opt_lr=0.003000 latest_ckpt=/content/drive/MyDrive/cisc839-project/models/s2_dil106_s1234_latest.pt
+2026-12-15 16:59:06 :epoch:20	feat:M lr:0.003000 lamb:0.00010000 n_batch:32 n_dim:32 layer:3	[Valid] f1:0.0774 acc:0.4381 kap:0.0773	[Test] f1:0.0844 acc:0.3044 kap:0.1203
+[addon] epoch 22 opt_lr=0.003000 latest_ckpt=/content/drive/MyDrive/cisc839-project/models/s2_dil106_s1234_latest.pt
+2026-12-15 17:06:52 :epoch:22	feat:M lr:0.003000 lamb:0.00010000 n_batch:32 n_dim:32 layer:3	[Valid] f1:0.0458 acc:0.4370 kap:0.0769	[Test] f1:0.0961 acc:0.3248 kap:0.1462
+[addon] epoch 24 opt_lr=0.003000 latest_ckpt=/content/drive/MyDrive/cisc839-project/models/s2_dil106_s1234_latest.pt
+2026-12-15 17:14:42 :epoch:24	feat:M lr:0.003000 lamb:0.00010000 n_batch:32 n_dim:32 layer:3	[Valid] f1:0.0367 acc:0.4535 kap:0.0613	[Test] f1:0.0572 acc:0.3194 kap:0.1212
+[addon] epoch 26 opt_lr=0.003000 latest_ckpt=/content/drive/MyDrive/cisc839-project/models/s2_dil106_s1234_latest.pt
+2026-12-15 17:22:29 :epoch:26	feat:M lr:0.003000 lamb:0.00010000 n_batch:32 n_dim:32 layer:3	[Valid] f1:0.0611 acc:0.4151 kap:0.1080	[Test] f1:0.1305 acc:0.3387 kap:0.1865
+[addon] epoch 28 opt_lr=0.003000 latest_ckpt=/content/drive/MyDrive/cisc839-project/models/s2_dil106_s1234_latest.pt
+2026-12-15 17:29:45 :epoch:28	feat:M lr:0.003000 lamb:0.00010000 n_batch:32 n_dim:32 layer:3	[Valid] f1:0.0680 acc:0.4513 kap:0.1687	[Test] f1:0.0721 acc:0.3258 kap:0.1753
+[addon] epoch 30 opt_lr=0.003000 latest_ckpt=/content/drive/MyDrive/cisc839-project/models/s2_dil106_s1234_latest.pt
+2026-12-15 17:37:29 :epoch:30	feat:M lr:0.003000 lamb:0.00010000 n_batch:32 n_dim:32 layer:3	[Valid] f1:0.0847 acc:0.4283 kap:0.1251	[Test] f1:0.0828 acc:0.3376 kap:0.1835
+[addon] epoch 32 opt_lr=0.003000 latest_ckpt=/content/drive/MyDrive/cisc839-project/models/s2_dil106_s1234_latest.pt
+2026-12-15 17:44:45 :epoch:32	feat:M lr:0.003000 lamb:0.00010000 n_batch:32 n_dim:32 layer:3	[Valid] f1:0.0688 acc:0.4469 kap:0.1180	[Test] f1:0.0531 acc:0.3301 kap:0.1616
+[addon] epoch 34 opt_lr=0.003000 latest_ckpt=/content/drive/MyDrive/cisc839-project/models/s2_dil106_s1234_latest.pt
+2026-12-15 17:52:52 :epoch:34	feat:M lr:0.003000 lamb:0.00010000 n_batch:32 n_dim:32 layer:3	[Valid] f1:0.0508 acc:0.4348 kap:0.0674	[Test] f1:0.1197 acc:0.3215 kap:0.1550
+[addon] epoch 36 opt_lr=0.003000 latest_ckpt=/content/drive/MyDrive/cisc839-project/models/s2_dil106_s1234_latest.pt
+2026-12-15 18:00:30 :epoch:36	feat:M lr:0.003000 lamb:0.00010000 n_batch:32 n_dim:32 layer:3	[Valid] f1:0.0636 acc:0.4721 kap:0.1260	[Test] f1:0.0827 acc:0.3237 kap:0.1482
+[addon] epoch 38 opt_lr=0.003000 latest_ckpt=/content/drive/MyDrive/cisc839-project/models/s2_dil106_s1234_latest.pt
+2026-12-15 18:08:03 :epoch:38	feat:M lr:0.003000 lamb:0.00010000 n_batch:32 n_dim:32 layer:3	[Valid] f1:0.0683 acc:0.4545 kap:0.1501	[Test] f1:0.0669 acc:0.3526 kap:0.1909
+[addon] epoch 40 opt_lr=0.003000 latest_ckpt=/content/drive/MyDrive/cisc839-project/models/s2_dil106_s1234_latest.pt
+2026-12-15 18:15:13 :epoch:40	feat:M lr:0.003000 lamb:0.00010000 n_batch:32 n_dim:32 layer:3	[Valid] f1:0.0694 acc:0.4491 kap:0.1227	[Test] f1:0.0921 acc:0.3055 kap:0.1394
+Best results:	2026-12-15 17:37:29 :epoch:30	feat:M lr:0.003000 lamb:0.00010000 n_batch:32 n_dim:32 layer:3	[Valid] f1:0.0847 acc:0.4283 kap:0.1251	[Test] f1:0.0828 acc:0.3376 kap:0.1835

@@ -1,0 +1,12 @@
+model,drugbank_matched,S1_test,S1_unseen,S2_test,S2_unseen
+CYP1A2/inhibitor,363,297,10,0,0
+CYP1A2/substrate,514,456,3,0,0
+CYP2C19/inhibitor,404,336,11,0,0
+CYP2C19/substrate,520,465,3,0,0
+CYP2C9/inhibitor,386,315,11,0,0
+CYP2C9/substrate,660,590,6,0,0
+CYP2D6/inhibitor,389,315,11,0,0
+CYP2D6/substrate,687,611,6,0,0
+CYP2E1/substrate,474,422,3,0,0
+CYP3A4/inhibitor,363,293,11,0,0
+CYP3A4/substrate,822,747,6,0,0
