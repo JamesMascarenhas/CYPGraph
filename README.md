@@ -7,10 +7,11 @@ DrugBank splits at gamma-zero 0.55.
 Most of the report reproduces from this package alone, on a laptop, with no GPU
 and no retraining, because the per-pair prediction dumps in `predictions/` carry
 the head, tail, true label and predicted label for every test pair of every run.
-Two tables additionally need the DDI-Ben data itself, which we do not
-redistribute but which is one clone away, and those are the feature-only table
-and the mechanism permutation table, both of which read the split files
-directly. Their stored outputs are in `results/` either way.
+Four of the reported results additionally need the DDI-Ben data itself, which we
+do not redistribute but which is one clone away, and those are the checkpoint
+readout, the feature-only table, the mechanism permutation table and the count
+of drugs carrying a CYP edge, each of which reads the split files directly. The
+stored output of each is in `results/` or `classifier_reports/` either way.
 
 ## Requirements
 
