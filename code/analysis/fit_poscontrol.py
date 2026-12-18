@@ -1,35 +1,28 @@
 #!/usr/bin/env python3
-"""
-Positive control for the pair-level injection point, and the honest version of
-the "how much can ten product dimensions carry" question.
-
-The injected block in EmerGNN is [u_a * v_b, u_b * v_a] over five groups, where
-u and v are two per-drug vectors (inhibitor and substrate probabilities in the
-real feature). This script fits u and v directly to the interaction labels by
-gradient descent, using the labels of every pair in both splits, train,
-validation and test. That leakage is deliberate. The result is a feature with
-the same geometry as the real one (pair_dim = 10, ten distinct dimensions) that
-is known to be highly informative, so:
-
-  if EmerGNN's score moves when it is injected, the injection point works and
-  the null for the real feature is about what the CYP feature knows;
-  if it does not move, the injection point itself is inert.
-
-It also settles the ceiling question. Factorizing the drug-by-type frequency
-matrix (rank_bound.py) is not an upper bound, because it optimizes a different
-objective. Fitting the product feature to the labels directly gives a standalone
-macro-F1 more than ten times higher at the same ten dimensions.
-
-NEVER report a number from this feature as performance. It has seen the test
-labels.
-
-The saved matrix is rescaled so the block has the same average per-dimension
-spread over the training pairs as the real feature, since the unstandardized
-injection path is sensitive to scale and the control should arrive at the scale
-the real feature arrived at. Rescaling does not change the information.
-
-  python3 fit_poscontrol.py --project .. --out cyp_out_excl
-"""
+# the positive control for the pair-level injection point, and the honest version of the
+# "how much can ten product dimensions carry" question
+#
+# the injected block is [u_a * v_b, u_b * v_a] over five groups, where u and v are the two
+# per-drug vectors. this fits u and v straight to the interaction labels by gradient descent
+# on every pair of both splits, test included. the leakage is deliberate, because the point
+# is a feature with the real one's geometry that is known to be highly informative, so if
+# emergnn's score moves when it is injected then the injection point works and the null for
+# the real feature is about what the cyp feature knows, and if it does not move then the
+# injection point itself is inert
+#
+# it also settles the ceiling question, since factorizing the drug-by-type frequency matrix
+# optimizes a different objective and is not an upper bound, while fitting the product
+# feature to the labels directly gives a standalone macro-f1 more than ten times higher at
+# the same ten dimensions
+#
+# never report a number from this feature as performance, it has seen the test labels
+#
+# the saved matrix is rescaled to the real feature's average per-dimension spread over the
+# training pairs, because the unstandardized path is sensitive to scale and the control
+# should arrive at the scale the real feature arrived at. rescaling does not change the
+# information
+#
+#   python3 fit_poscontrol.py --project .. --out cyp_out_excl
 
 import argparse
 import os

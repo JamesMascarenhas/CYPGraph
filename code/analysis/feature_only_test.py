@@ -1,29 +1,19 @@
 #!/usr/bin/env python3
-"""
-Feature-only test of the CYP pair feature. No EmerGNN, no GPU.
 
-Question: does the 10-dimensional directional CYP pair feature carry
-information about interaction type for drug pairs whose drugs the model has
-never seen? If it carries none, injecting it into EmerGNN cannot help and the
-project needs rethinking. If it carries signal, and the signal sits where the
-pharmacology predicts, that is preliminary evidence for both RQs before a
-single GPU hour is spent.
-
-Three tests, each against a shuffled-profile control:
-
-  1. Full multiclass prediction, macro-F1 on the held-out split.
-  2. INHIBITION vs INDUCTION. The sharpest test available. Both groups are
-     metabolic and both involve the same enzymes, so a feature that encodes
-     inhibition specifically should separate them, while anything generic
-     about metabolism or molecular size should not.
-  3. INHIBITION vs PD. Looser, but larger.
-
-The shuffled control permutes CYP profiles across drugs. Feature count,
-marginal distributions and the classifier are identical; only the
-drug-to-enzyme correspondence is destroyed. Any accuracy that survives
-shuffling came from the shape of the feature distribution, not from the
-pharmacology.
-"""
+# does the ten-dimensional pair feature carry anything about interaction type on its own,
+# with no emergnn and no gpu. if it carries nothing then injecting it cannot help, and if it
+# carries signal where the pharmacology predicts then that is evidence before a gpu hour is
+# spent
+#
+# three tests, the full 86-way prediction and then inhibition against induction and against
+# pd. inhibition against induction is the sharpest of them, since both groups are metabolic
+# and use the same enzymes, so anything generic about metabolism or molecular size cannot
+# separate them
+#
+# every test runs against a shuffled-profile control, which holds the feature count, the
+# marginals and the classifier fixed and destroys only the drug-to-enzyme correspondence, so
+# whatever survives the shuffle came from the shape of the distribution and not the
+# pharmacology
 
 import argparse
 import json
@@ -35,7 +25,7 @@ from sklearn.ensemble import RandomForestClassifier
 from sklearn.metrics import f1_score, roc_auc_score
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from mechanism_classes import group_of, GROUPS
+from mechanism_classes import groupOf, GROUPS
 
 SEED = 1234
 # both paths come from the command line, so the script runs on a machine other than
@@ -44,57 +34,63 @@ NPZ = ""
 DATA = ""
 
 
-def load_probs(path, shuffle=False, seed=SEED):
-    d = np.load(path, allow_pickle=True)
-    P = np.nan_to_num(d["probs"].astype("float64"))
-    cols = [str(c) for c in d["columns"]]
+def loadProbs(path, shuffle = False, seed = SEED):
+    data = np.load(path, allow_pickle = True)
+    probs = np.nan_to_num(data["probs"].astype("float64"))
+    columns = [str(c) for c in data["columns"]]
     if shuffle:
-        P = P[np.random.default_rng(seed).permutation(P.shape[0])]
-    enz = [e for e in sorted({c.split("|")[0] for c in cols})
-           if f"{e}|inhibitor" in cols and f"{e}|substrate" in cols]
-    inh = [cols.index(f"{e}|inhibitor") for e in enz]
-    sub = [cols.index(f"{e}|substrate") for e in enz]
-    return P, np.array(inh), np.array(sub), enz
+        probs = probs[np.random.default_rng(seed).permutation(probs.shape[0])]
+    enzymes = []
+    for name in sorted({c.split("|")[0] for c in columns}):
+        if f"{name}|inhibitor" in columns and f"{name}|substrate" in columns:
+            enzymes.append(name)
+    inhibitor = [columns.index(f"{e}|inhibitor") for e in enzymes]
+    substrate = [columns.index(f"{e}|substrate") for e in enzymes]
+    return probs, np.array(inhibitor), np.array(substrate), enzymes
 
 
-def pair_feature(P, inh, sub, h, t):
-    fwd = P[h][:, inh] * P[t][:, sub]
-    rev = P[t][:, inh] * P[h][:, sub]
-    return np.hstack([fwd, rev])
+def pairFeature(probs, inhibitor, substrate, head, tail):
+    forward = probs[head][:, inhibitor] * probs[tail][:, substrate]
+    reverse = probs[tail][:, inhibitor] * probs[head][:, substrate]
+    return np.hstack([forward, reverse])
 
 
-def read_split(split, part):
-    H, T, R = [], [], []
-    with open(f"{DATA}/{split}/{part}_ddi.txt") as fh:
-        for line in fh:
-            a = line.split()
-            if len(a) >= 3:
-                H.append(int(a[0])); T.append(int(a[1])); R.append(int(a[2]))
-    return np.array(H), np.array(T), np.array(R)
+def readSplit(split, part):
+    heads = []
+    tails = []
+    relations = []
+    with open(f"{DATA}/{split}/{part}_ddi.txt") as handle:
+        for line in handle:
+            fields = line.split()
+            if len(fields) >= 3:
+                heads.append(int(fields[0]))
+                tails.append(int(fields[1]))
+                relations.append(int(fields[2]))
+    return np.array(heads), np.array(tails), np.array(relations)
 
 
-def multiclass(Xtr, ytr, Xte, yte, label):
-    clf = LogisticRegression(max_iter=2000, random_state=SEED,
-                             class_weight="balanced")
-    clf.fit(Xtr, ytr)
-    pred = clf.predict(Xte)
-    f1 = f1_score(yte, pred, average="macro", zero_division=0)
-    acc = (pred == yte).mean()
+def multiclass(trainX, trainY, testX, testY, label):
+    model = LogisticRegression(max_iter = 2000, random_state = SEED,
+                               class_weight = "balanced")
+    model.fit(trainX, trainY)
+    pred = model.predict(testX)
+    f1 = f1_score(testY, pred, average = "macro", zero_division = 0)
+    acc = (pred == testY).mean()
     print(f"  {label:<22s} macro-F1={f1:.4f}  acc={acc:.4f}")
     return f1, acc, pred
 
 
-def binary(Xtr, ytr, Xte, yte, label):
-    if len(np.unique(ytr)) < 2 or len(np.unique(yte)) < 2:
+def binary(trainX, trainY, testX, testY, label):
+    if len(np.unique(trainY)) < 2 or len(np.unique(testY)) < 2:
         print(f"  {label:<22s} skipped, one class only")
         return float("nan")
-    clf = RandomForestClassifier(n_estimators=400, n_jobs=-1, random_state=SEED,
-                                 min_samples_leaf=5, class_weight="balanced")
-    clf.fit(Xtr, ytr)
-    p = clf.predict_proba(Xte)[:, 1]
-    auc = roc_auc_score(yte, p)
+    model = RandomForestClassifier(n_estimators = 400, n_jobs = -1, random_state = SEED,
+                                   min_samples_leaf = 5, class_weight = "balanced")
+    model.fit(trainX, trainY)
+    scores = model.predict_proba(testX)[:, 1]
+    auc = roc_auc_score(testY, scores)
     print(f"  {label:<22s} ROC-AUC={auc:.4f}   "
-          f"(train {len(ytr)}, test {len(yte)}, test pos {int(yte.sum())})")
+          f"(train {len(trainY)}, test {len(testY)}, test pos {int(testY.sum())})")
     return auc
 
 
@@ -102,28 +98,33 @@ def run(split):
     print("=" * 74)
     print(f"{split}")
     print("=" * 74)
-    htr, ttr, rtr = read_split(split, "train")
-    hte, tte, rte = read_split(split, "test")
+    trainHead, trainTail, trainRelation = readSplit(split, "train")
+    testHead, testTail, testRelation = readSplit(split, "test")
 
-    gtr = np.array([group_of(r) for r in rtr])
-    gte = np.array([group_of(r) for r in rte])
+    trainGroup = np.array([groupOf(r) for r in trainRelation])
+    testGroup = np.array([groupOf(r) for r in testRelation])
     print("test pairs by mechanism group:")
-    for g in GROUPS:
-        print(f"  {g:<12s} train {int((gtr==g).sum()):>7d}   test {int((gte==g).sum()):>5d}")
+    for group in GROUPS:
+        nTrain = int((trainGroup == group).sum())
+        nTest = int((testGroup == group).sum())
+        print(f"  {group:<12s} train {nTrain:>7d}   test {nTest:>5d}")
     print()
 
-    for tag, shuf in (("real", False), ("shuffled", True)):
-        P, inh, sub, enz = load_probs(NPZ, shuffle=shuf)
-        Xtr = pair_feature(P, inh, sub, htr, ttr)
-        Xte = pair_feature(P, inh, sub, hte, tte)
+    for tag in ("real", "shuffled"):
+        probs, inhibitor, substrate, enzymes = loadProbs(NPZ, shuffle = tag == "shuffled")
+        trainX = pairFeature(probs, inhibitor, substrate, trainHead, trainTail)
+        testX = pairFeature(probs, inhibitor, substrate, testHead, testTail)
 
-        print(f"[{tag}] features over {','.join(enz)} -> {Xtr.shape[1]} dims")
-        multiclass(Xtr, rtr, Xte, rte, "all 86 types")
+        print(f"[{tag}] features over {','.join(enzymes)} -> {trainX.shape[1]} dims")
+        multiclass(trainX, trainRelation, testX, testRelation, "all 86 types")
 
-        for a, b in (("INHIBITION", "INDUCTION"), ("INHIBITION", "PD")):
-            mtr = np.isin(gtr, [a, b]); mte = np.isin(gte, [a, b])
-            binary(Xtr[mtr], (gtr[mtr] == a).astype(int),
-                   Xte[mte], (gte[mte] == a).astype(int), f"{a} vs {b}")
+        # inhibition is always the positive class, so only the comparison group varies
+        for other in ("INDUCTION", "PD"):
+            trainMask = np.isin(trainGroup, ["INHIBITION", other])
+            testMask = np.isin(testGroup, ["INHIBITION", other])
+            binary(trainX[trainMask], (trainGroup[trainMask] == "INHIBITION").astype(int),
+                   testX[testMask], (testGroup[testMask] == "INHIBITION").astype(int),
+                   f"INHIBITION vs {other}")
         print()
 
 
@@ -146,5 +147,5 @@ if __name__ == "__main__":
                          "clone DDI-Ben and point --data at its DrugBank/data folder" % args.data)
     NPZ = args.cyp
     DATA = args.data
-    for s in ("S2_finger_55", "S1_finger_55"):
-        run(s)
+    for split in ("S2_finger_55", "S1_finger_55"):
+        run(split)

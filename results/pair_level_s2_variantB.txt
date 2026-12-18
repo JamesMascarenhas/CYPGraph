@@ -1,0 +1,96 @@
+scoring on shared window epochs [22, 24, 26, 28, 30, 32, 34, 36, 38, 40]
+933 test pairs, 33 classes present, 10 passes per run
+
+per run, primary metric is per-evaluation fixed-denominator macro-F1 over the window
+run                 fixedF1   sdEval   movingF1   macroRec  accuracy     kappa    nClass
+baseA                0.0502   0.0104     0.0485     0.0561    0.2654    0.0978        33
+baseB                0.0746   0.0145     0.0695     0.0817    0.2931    0.1315        33
+baseC                0.0342   0.0031     0.0312     0.0423    0.2855    0.1022        33
+posA                 0.1235   0.0288     0.1163     0.1229    0.3740    0.2225        33
+posB                 0.1226   0.0288     0.1123     0.1379    0.4027    0.2847        33
+varB1                0.0665   0.0143     0.0593     0.0760    0.2737    0.1478        33
+varB1234             0.0726   0.0093     0.0654     0.0782    0.2585    0.1117        33
+varB2                0.0579   0.0064     0.0533     0.0596    0.2839    0.1221        33
+movingF1 is sklearn's default and is shown only to reproduce the logged value
+
+balanced inhibition against induction accuracy, pooled over passes, by graph stratum
+run                    noEdge      oneEdge     bothEdge  noMinusBoth
+baseA                  0.7143       0.2949       0.7408      -0.0266
+baseB                  0.5888       0.3610       0.7373      -0.1485
+baseC                  0.8846          nan       0.5781       0.3065
+posA                   0.8229       0.7016       0.7544       0.0685
+posB                   0.5879       0.7952       0.7366      -0.1487
+varB1                  0.6662       0.2666       0.7796      -0.1133
+varB1234                  nan       0.3868       0.7514          nan
+varB2                     nan       0.4426       0.6259          nan
+counts per stratum, inhibition against induction pairs
+  noEdge     19 / 23
+  oneEdge    139 / 3
+  bothEdge   168 / 14
+
+same quantity from modal predictions, for checking against older tables
+run                    noEdge      oneEdge     bothEdge
+baseA                     nan          nan       0.7257
+baseB                     nan       0.3651       0.7416
+baseC                     nan          nan       0.5000
+posA                   0.2500       0.5000       0.7458
+posB                   0.4783       0.8444       0.7466
+varB1                  0.6373       0.2500       0.8512
+varB1234                  nan       0.4062       0.7406
+varB2                     nan       0.4655       0.5901
+
+contrast varB1234 minus baseA
+  fixed macro-F1 +0.0224    accuracy -0.0069    macro-recall +0.0222
+  fixed macro-F1 by mechanism stratum, denominator pinned per stratum
+    INHIBITION     n    326   -0.0220
+    INDUCTION      n     40   -0.0882
+    OTHER_PK       n     56   +0.0000
+    PD             n    238   +0.0347
+    NONSPECIFIC    n    273   +0.0532
+  G, the stratified direction test: +nan
+
+contrast varB1 minus baseB
+  fixed macro-F1 -0.0081    accuracy -0.0194    macro-recall -0.0057
+  fixed macro-F1 by mechanism stratum, denominator pinned per stratum
+    INHIBITION     n    326   -0.0199
+    INDUCTION      n     40   +0.2683
+    OTHER_PK       n     56   +0.0155
+    PD             n    238   -0.0152
+    NONSPECIFIC    n    273   +0.0151
+  G, the stratified direction test: +0.0351
+    bootstrap 95% interval over drugs: [-0.3378, +0.5858], 1665 draws
+    this covers sampling noise only, not run-to-run variation
+
+contrast varB2 minus baseC
+  fixed macro-F1 +0.0236    accuracy -0.0016    macro-recall +0.0173
+  fixed macro-F1 by mechanism stratum, denominator pinned per stratum
+    INHIBITION     n    326   +0.0135
+    INDUCTION      n     40   -0.0194
+    OTHER_PK       n     56   +0.0000
+    PD             n    238   +0.0330
+    NONSPECIFIC    n    273   +0.0019
+  G, the stratified direction test: +nan
+
+contrast posA minus baseA
+  fixed macro-F1 +0.0733    accuracy +0.1086    macro-recall +0.0668
+  fixed macro-F1 by mechanism stratum, denominator pinned per stratum
+    INHIBITION     n    326   +0.0799
+    INDUCTION      n     40   +0.1360
+    OTHER_PK       n     56   +0.0000
+    PD             n    238   +0.0779
+    NONSPECIFIC    n    273   +0.1490
+  G, the stratified direction test: +0.0950
+    bootstrap 95% interval over drugs: [-0.5862, +0.5546], 1735 draws
+    this covers sampling noise only, not run-to-run variation
+
+contrast posB minus baseB
+  fixed macro-F1 +0.0480    accuracy +0.1095    macro-recall +0.0562
+  fixed macro-F1 by mechanism stratum, denominator pinned per stratum
+    INHIBITION     n    326   +0.0807
+    INDUCTION      n     40   +0.6006
+    OTHER_PK       n     56   +0.0040
+    PD             n    238   +0.0383
+    NONSPECIFIC    n    273   +0.1299
+  G, the stratified direction test: -0.0002
+    bootstrap 95% interval over drugs: [-0.4157, +0.6322], 1694 draws
+    this covers sampling noise only, not run-to-run variation

@@ -9,14 +9,17 @@ and no retraining, because the per-pair prediction dumps in `predictions/` carry
 the head, tail, true label and predicted label for every test pair of every run.
 Four of the reported results additionally need the DDI-Ben data itself, which we
 do not redistribute but which is one clone away, and those are the checkpoint
-readout, the feature-only table, the mechanism permutation table and the count
-of drugs carrying a CYP edge, each of which reads the split files directly. The
-stored output of each is in `results/` or `classifier_reports/` either way.
+readout, the feature-only logistic regression, the mechanism permutation table
+and the count of drugs carrying a CYP edge, each of which reads the split files
+directly. The last two have their stored output in
+`results/mechanism_permutation_10000.txt`. The readout and the feature-only
+regression do not ship a stored output, so those numbers need the clone.
 
 ## Requirements
 
 Python 3.10 or later with `numpy` and `scikit-learn`, plus `torch` for the
-checkpoint readout only. No GPU. Each command below finishes in seconds to a few
+checkpoint readout and `pandas` and `scipy` for the mechanism permutation
+script. No GPU. Each command below finishes in seconds to a few
 minutes. Run them from the repository root.
 
 ## Reproducing each table
@@ -29,10 +32,11 @@ minutes. Run them from the repository root.
 | S1 run table, the stratified figure, and the decision rule | see "S1 tables" below | nothing |
 | Test-time ablation, costs and within-checkpoint G | see "Ablation" below | nothing |
 | Checkpoint readout | see "Readout" below | a DDI-Ben clone, for the split's test file |
-| Feature-only table | `python3 code/analysis/feature_only_test.py --data <DDI-Ben>/DDI_Ben/EmerGNN/DrugBank/data` | a DDI-Ben clone |
-| Mechanism permutation table | `python3 code/analysis/mechanism_permutation.py --project <path>` | a DDI-Ben clone; stored at `results/mechanism_permutation_10000.txt` |
+| Feature-only logistic regression, the 0.2587 and 0.0066 figures in RQ2 | `python3 code/analysis/feature_only_test.py --data <DDI-Ben>/DDI_Ben/EmerGNN/DrugBank/data` | a DDI-Ben clone; no stored output |
+| Mechanism permutation table, and the count of drugs carrying a CYP edge | read `results/mechanism_permutation_10000.txt` | nothing; the script behind it reads a feature-build tree this package does not ship |
 | Dilution construction | read `results/dilute_poscontrol_log.txt` | nothing |
-| CYP gene nodes, and how many held-out drugs carry a CYP edge | `python3 code/analysis/kg_redundancy.py --data <DDI-Ben>/DDI_Ben/EmerGNN/DrugBank/data` | a DDI-Ben clone |
+| CYP gene nodes and knowledge-graph degree of held-out drugs | `python3 code/analysis/kg_redundancy.py --data <DDI-Ben>/DDI_Ben/EmerGNN/DrugBank/data` | a DDI-Ben clone |
+| Table 1's macro-recall column | read the per-class arrays in `results/S2_finger_55_*_eval.txt` | nothing; no script reduces these |
 
 ### S2 table
 
@@ -95,8 +99,9 @@ flip counts are also stored at `results/ablation_*.txt`. Note that
 `--contrast ablOrig:ablPerm0` compares against one permutation only, while the
 reported cost and the reported within-checkpoint G are against the mean of all
 three, which the stored summaries give. To re-run the ablation itself rather than
-recompute from its dumps, use `code/ablate_cyp.py` with the checkpoints in
-`checkpoints/`, which needs a GPU and a patched DDI-Ben clone.
+recompute from its dumps, use `code/analysis/ablate_cyp.py` with the checkpoints
+in `checkpoints/`, which needs a GPU and a patched DDI-Ben clone, and pass
+`--dumpRoot` because its default is the Colab path the original runs wrote to.
 
 ### Readout
 
@@ -136,18 +141,28 @@ here as dumps, so loading a model would reproduce predictions we have already
 shipped. The six that reported analyses do load are included. The rest are
 available on request.
 
-**DDI-Ben's splits and knowledge graph.** Not ours to redistribute, and available
-from the DDI-Ben repository. Needed for the feature-only table, the mechanism
-permutation table and the readout's test file, and for any retraining. Not needed
-for any table that depends only on test-set predictions, because the dumps carry
-the pair identities and labels directly.
+**DDI-Ben's splits and knowledge graph.** Not ours to redistribute, and public at
+`https://github.com/LARS-research/DDI-Bench`, which is the clone every command
+below means by `<DDI-Ben>`. The data this package needs from it sits under
+`DDI_Ben/EmerGNN/DrugBank/data`. Needed for the feature-only regression, the
+mechanism permutation script and the readout's test file, and for any
+retraining. Not needed for any table that depends only on test-set predictions,
+because the dumps carry the pair identities and labels directly.
+`code/build_cyp_features.py` pulls the six split and mapping files it needs
+straight from that repository over HTTPS, so rebuilding the features does not
+need a full clone.
 
-**CYP source data.** The substrate sets come from the curated CYP450 interaction
-dataset and the inhibition sets from Veith et al. through Therapeutics Data
-Commons. Both are public, and `code/build_cyp_features.py` fetches the inhibition
-sets directly. The substitutes here are the finished feature matrices in
+**CYP source data.** Both halves are public. The inhibition sets are Veith et al.
+through Therapeutics Data Commons, and `code/build_cyp_features.py` fetches them
+itself by the PyTDC names `CYP1A2_Veith`, `CYP2C9_Veith`, `CYP2C19_Veith`,
+`CYP2D6_Veith` and `CYP3A4_Veith`, so nothing has to be downloaded by hand for
+that side. The substrate sets are the curated CYP450 interaction dataset of Ni
+et al., Scientific Data 12:1427, 2025, `https://doi.org/10.1038/s41597-025-05753-8`,
+whose per-enzyme training and testing files have to be downloaded from the
+article and pointed at with `--substrates <folder>`, since they are not ours to
+redistribute. The substitutes here are the finished feature matrices in
 `features/`, which make rebuilding unnecessary, and `classifier_reports/`, which
-makes the per-enzyme numbers checkable without it.
+makes the per-enzyme counts and AUCs checkable without it.
 
 ## Provenance notes
 

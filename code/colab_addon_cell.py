@@ -21,4 +21,6 @@ else:
     assert s.count(old) == 1, 'anchor not found exactly once, do not start the run, tell Claude'
     open(p, 'w').write(s.replace(old, new))
     print('add-on applied')
-import ast; ast.parse(open(p).read()); print('evaluate.py parses')
+import ast
+ast.parse(open(p).read())
+print('evaluate.py parses')

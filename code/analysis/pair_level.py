@@ -188,10 +188,10 @@ def main():
     args = parser.parse_args()
 
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-    from mechanism_classes import group_of, GROUPS
+    from mechanism_classes import groupOf, GROUPS
 
-    inhibitionIds = np.array([r for r in range(86) if group_of(r) == "INHIBITION"])
-    inductionIds = np.array([r for r in range(86) if group_of(r) == "INDUCTION"])
+    inhibitionIds = np.array([r for r in range(86) if groupOf(r) == "INHIBITION"])
+    inductionIds = np.array([r for r in range(86) if groupOf(r) == "INDUCTION"])
 
     # gather the runs, either several window directories or the passes of one ablation
     sources = {}
@@ -322,7 +322,7 @@ def main():
 
         print("  fixed macro-F1 by mechanism stratum, denominator pinned per stratum")
         for group in GROUPS:
-            mask = np.array([group_of(r) == group for r in label])
+            mask = np.array([groupOf(r) == group for r in label])
             if mask.sum() == 0:
                 continue
             a = perEvalFixedF1(stacked[nameA], label, mask)

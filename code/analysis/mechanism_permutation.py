@@ -105,7 +105,7 @@ def main():
     outDir = os.path.join(os.path.expanduser(args.project), args.out)
     dataDir = os.path.join(outDir, "ddiben_cache")
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-    from mechanism_classes import group_of, GROUPS
+    from mechanism_classes import groupOf, GROUPS
 
     inhibitor, substrate, enzymes = loadFeature(os.path.join(outDir, "cyp_probs.npz"))
     print("enzymes carrying both roles: %s, so the injected block is %d dimensions"
@@ -117,7 +117,7 @@ def main():
     rng = np.random.default_rng(args.seed)
     for split in ("S2", "S1"):
         head, tail, relation = readPairs(os.path.join(dataDir, "%s_test_ddi.txt" % split))
-        groups = np.array([group_of(r) for r in relation])
+        groups = np.array([groupOf(r) for r in relation])
 
         contrasts = []
         for other in ("INDUCTION", "OTHER_PK", "PD", "NONSPECIFIC"):
